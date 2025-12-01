@@ -106,11 +106,11 @@ class DataAnalyzer:
             self.warn(f"Nessuna colonna Gender o {cols} trovata. Impossibile eseguire relativa analisi")
             return
         
-        usage_by_gender = self.df.groupby(  #Create a new df from the original one
-            'Gender')   #Take the gender column  
-        [cols   #For each column that is inlcuded in "cols"...   
-            ].mean()   #Calculate the mean value
-        return usage_by_gender
+        usage_by_gender = (
+            self.df
+            .groupby('Gender')[cols]   # For each column that is inlcuded in "cols"...
+            .mean()                    # calculate the mean value
+        )   #Create a new df from the original one, grouped       
         
     def get_top_locations (self):
         """Return the top 5 location with highest screen time"""

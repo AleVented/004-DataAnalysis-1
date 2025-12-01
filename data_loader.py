@@ -33,7 +33,7 @@ class DataLoader:
         except Exception as e:                                  #Consider all others exception as save it
             self.warn (f"Errore imprevisto: {e}")                   #Print the exception
 
-        if self.df.shape[0] > 100000:
+        if self.df is not None and self.df.shape[0] > 100000:
             self.warn("File molto grande (>100000 righe)")
 
         return self.df

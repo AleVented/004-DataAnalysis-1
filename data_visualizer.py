@@ -175,4 +175,3 @@ class DataVisualizer:
         if show: plt.show() #If show is active, show the graph
         return fig  #Return the figure
             
-

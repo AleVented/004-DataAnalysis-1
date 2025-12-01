@@ -63,7 +63,8 @@ def main():
         elif scelta == "1":
             path = input("\nInserisci il percorso del file CSV: ")
 
-            df = loader.load_data(path)
+            loader = DataLoader(path)
+            df = loader.load_data()
 
             if loader.is_loaded():
                 print("\nDataset caricato correttamente!")
@@ -116,6 +117,7 @@ def main():
                 analyzer.df = df
                 visualizer.df = df
                 exporter.df = df
+                
 
         # ----------------------------------------------------
         # 3) ANALISI DATI
